@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cek Cuaca</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body class="min-h-screen bg-gradient-to-br from-black via-zinc-900 to-black text-white">
+
+<div class="max-w-6xl mx-auto px-6 py-10">
+
+    <!-- HEADER -->
+    <header class="flex justify-between items-center mb-8">
+        <h1 class="text-2xl font-bold">🌥️ Cek Cuaca</h1>
+        <span class="text-zinc-400">Realtime Weather</span>
+    </header>
+
+    <!-- CONTROL -->
+    <section class="flex gap-4 mb-6">
+        <select id="citySelect" class="bg-zinc-900 border border-zinc-700 px-4 py-2 rounded-lg">
+            <option>Jakarta</option>
+            <option>Bandung</option>
+            <option>Surabaya</option>
+            <option>Denpasar</option>
+            <option>Medan</option>
+        </select>
+
+        <button id="btnWeather" class="bg-blue-600 hover:bg-blue-500 px-5 py-2 rounded-lg">
+            Cek Cuaca
+        </button>
+
+        <button id="btnGPS" class="bg-zinc-800 hover:bg-zinc-700 px-5 py-2 rounded-lg">
+            📍 Lokasi Saya
+        </button>
+    </section>
+
+    <!-- STATUS -->
+    <p id="weatherStatus" class="text-zinc-400 mb-8">
+        Pilih kota atau gunakan lokasi GPS
+    </p>
+
+    <!-- GRID -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- INFO -->
+        <div class="space-y-4">
+            <div class="bg-zinc-900 p-5 rounded-xl">
+                🌡️ Suhu
+                <div id="temp" class="text-3xl font-bold">-- °C</div>
+            </div>
+
+            <div class="bg-zinc-900 p-5 rounded-xl">
+                💧 Kelembapan
+                <div id="humidity" class="text-3xl font-bold">-- %</div>
+            </div>
+
+            <div class="bg-zinc-900 p-5 rounded-xl">
+                📉 Tekanan
+                <div id="pressure" class="text-3xl font-bold">-- hPa</div>
+            </div>
+
+            <div class="bg-zinc-900 p-5 rounded-xl">
+                🌬️ Kecepatan Angin
+                <div id="wind" class="text-3xl font-bold">-- m/s</div>
+            </div>
+        </div>
+
+        <!-- CHART -->
+        <div class="md:col-span-2 bg-zinc-900 p-6 rounded-xl">
+            <h2 class="text-zinc-300 mb-3">Grafik Suhu</h2>
+            <div class="relative h-[220px]">
+                <canvas id="weatherChart"></canvas>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- LOADING SPINNER -->
+<div id="loading" style="
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.7);
+backdrop-filter: blur(4px);
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+color:white;">
+    <div id="spinner"></div>
+    <p style="margin-top:15px;">Mengambil lokasi & cuaca...</p>
+</div>
+
+<!-- JS -->
+<script src="cuaca.js"></script>
+
+</body>
+</html>
